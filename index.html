@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鶏魚（いさき）| 千歳船橋 旬魚・馬刺し居酒屋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Variables ===== */
+    :root {
+      --bg:        #faf7f2;
+      --bg-alt:    #f0e8d8;
+      --dark:      #2c1a0e;
+      --darker:    #1a0e05;
+      --wood:      #8b5e3c;
+      --gold:      #c8a96e;
+      --gold-lt:   #e8d5a3;
+      --text:      #1a0e05;
+      --text-lt:   #6b4c30;
+      --text-md:   #9a7a5a;
+      --border:    #d4bfa0;
+      --serif:     'Noto Serif JP', serif;
+      --sans:      'Noto Sans JP', sans-serif;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: var(--bg); line-height: 1.7; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== Layout ===== */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+    section { padding: 100px 0; position: relative; overflow: hidden; }
+
+    /* ===== Section label ===== */
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-size: 11px; font-weight: 700; font-family: var(--sans);
+      letter-spacing: 0.35em; color: var(--gold); margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .sec-label::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); }
+    .sec-label-center { justify-content: center; }
+    .sec-label-center::before, .sec-label-center::after { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); }
+
+    /* ===== Typography ===== */
+    .sec-title {
+      font-family: var(--serif); font-size: clamp(30px, 3.8vw, 50px);
+      font-weight: 900; line-height: 1.25; letter-spacing: 0.01em;
+      color: var(--text); text-wrap: balance;
+    }
+    .sec-title-lt { color: #faf7f2; }
+    .sec-sub { font-size: 15px; line-height: 1.9; color: var(--text-lt); margin-top: 16px; max-width: 580px; }
+    .sec-sub-lt { color: rgba(250,247,242,.72); }
+    .brush-line { display: block; width: 64px; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); margin-top: 20px; border-radius: 2px; }
+    .brush-line-c { margin: 20px auto 0; }
+
+    /* ===== Buttons ===== */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: var(--darker);
+      font-family: var(--serif); font-size: 15px; font-weight: 700;
+      padding: 17px 40px; border-radius: 3px; letter-spacing: 0.06em;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      cursor: pointer; border: none; white-space: nowrap;
+    }
+    .btn-gold:hover { background: #b8943e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,110,.35); }
+    .btn-outline-lt {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(200,169,110,.6); color: var(--gold-lt);
+      font-family: var(--serif); font-size: 15px; font-weight: 700;
+      padding: 16px 36px; border-radius: 3px; letter-spacing: 0.06em;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .btn-outline-lt:hover { background: rgba(200,169,110,.12); transform: translateY(-2px); }
+    .btn-outline-dk {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border); color: var(--text-lt);
+      font-family: var(--serif); font-size: 15px; font-weight: 700;
+      padding: 16px 36px; border-radius: 3px; letter-spacing: 0.06em;
+      transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+    .btn-outline-dk:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Arrow SVG inline for buttons */
+    .arrow-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ===== Deco elements ===== */
+    .deco-circle {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(200,169,110,.18) 0%, transparent 65%);
+    }
+    .deco-ring {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px solid rgba(200,169,110,.12);
+    }
+    .dot-bg {
+      background-image: radial-gradient(circle, rgba(139,94,60,.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Sakura petal (reused via SVG) */
+    .sakura-wrap { position: absolute; pointer-events: none; }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 24px 80px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-logo { display: flex; align-items: center; gap: 12px; }
+    .header-logo img {
+      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(200,169,110,.55);
+    }
+    .header-logo-text {
+      font-family: var(--serif); font-size: 20px; font-weight: 900;
+      color: #faf7f2; letter-spacing: 0.08em;
+      text-shadow: 0 2px 10px rgba(0,0,0,.5);
+    }
+    .header-phone {
+      display: flex; align-items: center; gap: 8px;
+      color: #faf7f2; font-size: 17px; font-weight: 700;
+      font-family: var(--serif); letter-spacing: 0.06em;
+      text-shadow: 0 2px 10px rgba(0,0,0,.5);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: var(--darker); padding: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('./assets/hero-tuna.jpg');
+      background-size: cover; background-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,14,5,.52) 0%, rgba(26,14,5,.42) 45%, rgba(26,14,5,.72) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 10; text-align: center;
+      padding: 120px 40px 72px; width: 100%; max-width: 900px; margin: 0 auto;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 18px;
+      font-size: 11px; font-weight: 700; font-family: var(--sans);
+      letter-spacing: 0.4em; color: var(--gold-lt); margin-bottom: 28px;
+      animation: hFadeIn .6s ease-out .1s both;
+    }
+    .hero-label::before, .hero-label::after { content: ''; display: block; width: 44px; height: 1px; background: var(--gold-lt); }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 104px);
+      font-weight: 900; line-height: 1.08; color: #faf7f2;
+      letter-spacing: 0.04em; text-shadow: 0 4px 24px rgba(0,0,0,.38);
+      margin-bottom: 28px;
+      animation: hFadeIn .6s ease-out .3s both;
+    }
+    .hero-title em { color: var(--gold-lt); font-style: normal; }
+    .hero-sub {
+      font-size: clamp(14px, 1.5vw, 17px); color: rgba(250,247,242,.82);
+      line-height: 1.9; max-width: 520px; margin: 0 auto 44px;
+      animation: hFadeIn .6s ease-out .5s both;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 64px;
+      animation: hFadeIn .6s ease-out .7s both;
+    }
+    .hero-trust {
+      display: flex; gap: 0; justify-content: center; align-items: center;
+      animation: hFadeIn .6s ease-out .9s both;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(250,247,242,.7); font-size: 12px;
+      font-family: var(--sans); letter-spacing: 0.05em;
+      padding: 0 28px;
+    }
+    .trust-item svg { color: var(--gold-lt); }
+    .trust-sep { width: 1px; height: 22px; background: rgba(250,247,242,.2); }
+
+    @keyframes hFadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== STORY ===== */
+    #story { background: var(--bg-alt); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-img-wrap { position: relative; }
+    .story-img { width: 100%; height: 520px; object-fit: cover; border-radius: 2px; }
+    .story-badge {
+      position: absolute; bottom: -28px; right: -28px;
+      width: 128px; height: 128px; border-radius: 50%;
+      background: var(--gold); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      color: var(--darker); font-family: var(--serif);
+    }
+    .story-badge-num { font-size: 30px; font-weight: 900; line-height: 1; }
+    .story-badge-txt { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; margin-top: 4px; }
+    .story-text { padding-left: 8px; }
+    .story-quote {
+      font-family: var(--serif); font-size: 19px; font-weight: 700;
+      color: var(--wood); line-height: 1.75;
+      padding-left: 20px; border-left: 3px solid var(--gold); margin: 28px 0 24px;
+    }
+    .story-body { font-size: 15px; line-height: 1.95; color: var(--text-lt); }
+    .story-body + .story-body { margin-top: 14px; }
+    .story-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 32px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.15em; color: var(--text-md);
+      font-family: var(--sans);
+    }
+
+    /* ===== COMMITMENT ===== */
+    #commitment { background: var(--bg); }
+    .commitment-head { text-align: center; margin-bottom: 64px; }
+    .commitment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .commitment-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 4px; padding: 40px 24px; text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .commitment-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(139,94,60,.12); }
+    .comm-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-alt), #fff);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; color: var(--gold);
+    }
+    .commitment-card h3 {
+      font-family: var(--serif); font-size: 17px; font-weight: 700;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .commitment-card p { font-size: 13px; line-height: 1.8; color: var(--text-md); }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--bg-alt); }
+    .menu-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 48px;
+    }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+    .menu-card {
+      position: relative; border-radius: 4px; overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease; cursor: default;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(26,14,5,.2); }
+    .menu-card img { width: 100%; height: 320px; object-fit: cover; object-position: center center; display: block; transition: transform .35s ease; }
+    .menu-card:has(img[alt="生牡蠣"]) img { object-position: left center; }
+    .menu-card:hover img { transform: scale(1.04); }
+    .menu-card-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(26,14,5,.9) 0%, transparent 100%);
+      padding: 56px 22px 22px;
+    }
+    .menu-tag { font-size: 10px; letter-spacing: 0.2em; color: var(--gold-lt); font-family: var(--sans); margin-bottom: 4px; }
+    .menu-name { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #faf7f2; }
+    .menu-desc { font-size: 12px; color: rgba(250,247,242,.72); margin-top: 6px; line-height: 1.6; }
+
+    /* Horsemeat highlight strip */
+    .menu-horse {
+      display: flex; align-items: center; gap: 40px;
+      background: var(--dark); border-radius: 4px; padding: 32px 40px;
+    }
+    .menu-horse-icon { color: var(--gold); flex-shrink: 0; }
+    .menu-horse h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #faf7f2; margin-bottom: 6px; }
+    .menu-horse p { font-size: 14px; color: rgba(250,247,242,.65); line-height: 1.7; }
+    .menu-horse-badge {
+      margin-left: auto; flex-shrink: 0;
+      background: rgba(200,169,110,.15); border: 1px solid rgba(200,169,110,.4);
+      border-radius: 3px; padding: 12px 24px; text-align: center;
+    }
+    .menu-horse-badge-txt { font-size: 11px; letter-spacing: 0.15em; color: var(--gold); font-family: var(--sans); }
+    .menu-horse-badge-name { font-family: var(--serif); font-size: 18px; font-weight: 700; color: #faf7f2; margin-top: 4px; }
+
+    /* ===== COURSE ===== */
+    #course { background: var(--dark); }
+    .course-head { text-align: center; margin-bottom: 64px; }
+    .course-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px; }
+    .course-card {
+      background: rgba(250,247,242,.04); border: 1px solid rgba(200,169,110,.2);
+      border-radius: 4px; padding: 48px 28px; text-align: center;
+      position: relative;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .course-card:hover { transform: translateY(-6px); background: rgba(200,169,110,.08); }
+    .course-card.featured { border-color: var(--gold); background: rgba(200,169,110,.1); }
+    .course-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--darker);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      padding: 4px 18px; border-radius: 2px; white-space: nowrap;
+    }
+    .course-en { font-size: 10px; letter-spacing: 0.25em; color: var(--gold); font-family: var(--sans); margin-bottom: 12px; }
+    .course-name { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #faf7f2; margin-bottom: 24px; }
+    .course-price { font-family: var(--serif); font-size: 44px; font-weight: 900; color: var(--gold-lt); line-height: 1; }
+    .course-price small { font-size: 15px; color: rgba(250,247,242,.45); font-weight: 400; }
+    .course-div { width: 40px; height: 1px; background: rgba(200,169,110,.35); margin: 24px auto; }
+    .course-features { text-align: left; }
+    .course-feat {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px; color: rgba(250,247,242,.7);
+      padding: 9px 0; border-bottom: 1px solid rgba(250,247,242,.06); line-height: 1.5;
+    }
+    .course-feat:last-child { border-bottom: none; }
+    .course-feat svg { color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+    .course-cta { text-align: center; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: var(--bg); }
+    .test-head { text-align: center; margin-bottom: 64px; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .test-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 36px 28px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .test-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(139,94,60,.1); }
+    .test-stars { display: flex; gap: 4px; color: var(--gold); margin-bottom: 16px; }
+    .test-quote {
+      font-size: 14px; line-height: 1.85; color: var(--text-lt); margin-bottom: 24px;
+      position: relative; padding-top: 10px;
+    }
+    .test-quote::before {
+      content: '"'; font-family: var(--serif); font-size: 52px;
+      color: var(--gold-lt); line-height: 0; vertical-align: -20px; margin-right: 2px;
+    }
+    .test-author { display: flex; align-items: center; gap: 14px; }
+    .test-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .test-name { font-size: 14px; font-weight: 700; font-family: var(--serif); color: var(--text); }
+    .test-role { font-size: 12px; color: var(--text-md); margin-top: 2px; }
+
+    /* ===== ACCESS ===== */
+    #access { background: var(--dark); }
+    .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .access-map-wrap {
+      border-radius: 4px; overflow: hidden; height: 400px;
+      background: #3a2814; position: relative;
+    }
+    .access-map-wrap iframe { width: 100%; height: 100%; border: none; }
+    .access-info { color: #faf7f2; }
+    .access-item {
+      display: flex; gap: 18px; padding: 22px 0;
+      border-bottom: 1px solid rgba(250,247,242,.1);
+      align-items: flex-start;
+    }
+    .access-item:first-child { padding-top: 0; }
+    .access-ico {
+      width: 44px; height: 44px; background: rgba(200,169,110,.13); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); flex-shrink: 0;
+    }
+    .access-lbl { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); font-family: var(--sans); margin-bottom: 6px; }
+    .access-val { font-size: 15px; color: rgba(250,247,242,.85); line-height: 1.7; }
+    .access-note { font-size: 12px; color: rgba(250,247,242,.38); margin-top: 3px; }
+
+    /* ===== FINAL CTA ===== */
+    #final-cta { background: var(--bg-alt); text-align: center; }
+    .final-wrap { max-width: 680px; margin: 0 auto; }
+    .final-cta-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 900; color: var(--text); line-height: 1.3; margin-bottom: 20px;
+    }
+    .final-cta-sub { font-size: 15px; color: var(--text-lt); line-height: 1.9; margin-bottom: 48px; }
+    .final-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .final-phone { font-size: 14px; color: var(--text-md); }
+    .final-phone a { color: var(--wood); font-weight: 700; font-family: var(--serif); font-size: 22px; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--darker); padding: 48px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: var(--serif); font-size: 18px; font-weight: 900; color: #faf7f2; letter-spacing: 0.06em; }
+    .footer-info { font-size: 13px; color: rgba(250,247,242,.38); line-height: 1.7; text-align: right; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      section { padding: 64px 0; }
+      h2 { font-size: clamp(26px, 6.5vw, 36px) !important; }
+
+      .header { padding: 16px 20px; }
+      .header-logo-text { font-size: 16px; }
+      .header-phone { display: none; }
+
+      .hero-content { padding: 100px 20px 56px; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .hero-trust { flex-direction: column; gap: 12px; }
+      .trust-sep { display: none; }
+      .trust-item { padding: 0; }
+
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .story-img { height: 280px; }
+      .story-badge { right: 0; bottom: -16px; width: 100px; height: 100px; }
+      .story-badge-num { font-size: 22px; }
+      .story-text { padding-left: 0; }
+
+      .commitment-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 16px; }
+      .menu-card img { height: 240px; }
+      .menu-horse { flex-direction: column; gap: 20px; padding: 24px; }
+      .menu-horse-badge { margin-left: 0; width: 100%; }
+
+      .course-cards { grid-template-columns: 1fr; gap: 32px; }
+
+      .test-grid { grid-template-columns: 1fr; }
+
+      .access-grid { grid-template-columns: 1fr; gap: 40px; }
+      .access-map-wrap { height: 260px; }
+
+      .final-cta-btns { flex-direction: column; align-items: center; }
+      .btn-gold, .btn-outline-dk { width: 100%; justify-content: center; min-height: 52px; }
+
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-info { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .commitment-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-logo">
+    <img src="./assets/logo.jpg" alt="鶏魚 ロゴ" width="50" height="50">
+    <span class="header-logo-text">鶏魚（いさき）</span>
+  </div>
+  <a href="tel:0357996468" class="header-phone">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+      <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-25.16c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.06L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/>
+    </svg>
+    03-5799-6468
+  </a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Decorative rings -->
+  <div class="deco-ring" style="width:600px;height:600px;top:-100px;right:-150px;opacity:.4;"></div>
+  <div class="deco-ring" style="width:320px;height:320px;top:60px;right:60px;opacity:.25;"></div>
+  <!-- Sakura decorations -->
+  <div class="sakura-wrap" style="top:18%;left:5%;opacity:.22;">
+    <svg viewBox="0 0 60 60" width="70" height="70" fill="#e8d5a3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4" fill="#c8a96e"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sakura-wrap" style="bottom:22%;right:6%;opacity:.18;">
+    <svg viewBox="0 0 60 60" width="50" height="50" fill="#e8d5a3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4" fill="#c8a96e"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">千歳船橋 旬魚・馬刺し居酒屋</div>
+    <h1 class="hero-title">九州の海が、<br><em>今夜の食卓へ。</em></h1>
+    <p class="hero-sub">旬の鮮魚・馬刺し・希少食材。ちょっと贅沢なものを少しづつ、多彩な種類で。千歳船橋で味わう、上質なひととき。</p>
+    <div class="hero-cta">
+      <a href="https://tabelog.com/booking/form/new?member=2&rcd=13291452&visit_date=20260423&visit_time=1900&lid=yoyaku_rstdtl_side_calendar" class="btn-gold" target="_blank" rel="noopener">
+        ご予約はこちら
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+      </a>
+      <a href="tel:0357996468" class="btn-outline-lt">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-25.16c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.06L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+        03-5799-6468
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+        九州直送
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+        店内禁煙
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+        全席個室対応可
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section id="story">
+  <!-- Deco -->
+  <div class="deco-circle" style="width:480px;height:480px;top:-100px;right:-120px;"></div>
+  <div class="sakura-wrap" style="top:24px;left:40px;opacity:.12;">
+    <svg viewBox="0 0 60 60" width="90" height="90" fill="#c8a96e" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img-wrap">
+        <img src="./assets/exterior.jpg" alt="鶏魚 外観" class="story-img" width="600" height="520" loading="lazy">
+        <div class="story-badge">
+          <div class="story-badge-num">2017</div>
+          <div class="story-badge-txt">OPEN</div>
+        </div>
+      </div>
+      <div class="story-text">
+        <div class="sec-label">OUR STORY</div>
+        <h2 class="sec-title">千歳船橋に根ざした、<br>魚と馬肉の居酒屋。</h2>
+        <span class="brush-line"></span>
+        <blockquote class="story-quote">
+          ちょっと贅沢なものを少しづつ、<br>多彩な種類で。
+        </blockquote>
+        <p class="story-body">九州から直送した新鮮な旬魚と、国産の上質な馬肉を中心に、日々の食材にこだわり続けています。大間のマグロ、佐賀の生牡蠣、季節の白子やつぶ貝など、その日に届いた食材だけをお出しします。</p>
+        <p class="story-body">カウンターでも、テーブルでも。独り飲みから宴会まで、千歳船橋の夜を彩るひと皿を、丁寧にお届けします。</p>
+        <div class="story-tag">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+          千歳船橋駅より徒歩3分
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMITMENT ===== -->
+<section id="commitment" class="dot-pattern">
+  <!-- Large background number -->
+  <div style="position:absolute;top:-20px;left:60px;font-size:200px;font-weight:900;opacity:.03;font-family:var(--serif);color:var(--wood);line-height:1;pointer-events:none;user-select:none;">03</div>
+
+  <div class="container">
+    <div class="commitment-head">
+      <div class="sec-label sec-label-center">OUR COMMITMENT</div>
+      <h2 class="sec-title" style="text-align:center;">4つの、ゆずれないこだわり。</h2>
+      <span class="brush-line brush-line-c"></span>
+      <p class="sec-sub" style="text-align:center;margin:16px auto 0;">産地・鮮度・調理・空間。すべてに妥協せず、千歳船橋の夜を豊かにします。</p>
+    </div>
+    <div class="commitment-grid">
+      <div class="commitment-card">
+        <div class="comm-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M230.14,70.54A8,8,0,0,0,224,64H183.84C172.45,32.2,151.64,8,128,8S83.55,32.2,72.16,64H32a8,8,0,0,0-7.94,9L40,171a8,8,0,0,0,7.94,7H128a8,8,0,0,0,8-8V164h72.06A8,8,0,0,0,216,156l15.87-78A8,8,0,0,0,230.14,70.54ZM128,24c11.39,0,26.44,16.49,36,40H92C101.56,40.49,116.61,24,128,24ZM120,162H51.36L37.5,80H218.5Z"/>
+          </svg>
+        </div>
+        <h3>九州直送の鮮魚</h3>
+        <p>佐賀・長崎・大分の信頼する漁師から、毎朝直送。水揚げから24時間以内の魚だけをご提供します。</p>
+      </div>
+      <div class="commitment-card">
+        <div class="comm-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,72,72,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a8,8,0,1,0,13.16,9.08C49.31,200.23,79.89,192,128,192s78.69,8.23,93.22,27.08A8,8,0,0,0,234.38,210ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+          </svg>
+        </div>
+        <h3>厳選された馬刺し</h3>
+        <p>熊本産の上質な馬肉を毎日仕入れ。赤身・霜降り・たてがみなど、希少部位をご堪能いただけます。</p>
+      </div>
+      <div class="commitment-card">
+        <div class="comm-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M200,75.64V40a16,16,0,0,0-16-16H40A16,16,0,0,0,24,40V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V171.64L228.39,144A8,8,0,0,0,232,137.11V118.89A8,8,0,0,0,228.39,112Zm-16,122a.79.79,0,0,1-.09.36H40V40H184V80.36a8,8,0,0,0,0,.15L184,152V197.64ZM216,136.3,200,147V109l16,10.7Z"/>
+          </svg>
+        </div>
+        <h3>旬のみを、その日に</h3>
+        <p>メニューは日々変わります。黒板の「本日のおすすめ」には、その日届いた食材だけが並びます。</p>
+      </div>
+      <div class="commitment-card">
+        <div class="comm-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M243.31,136,200,92.69V40a16,16,0,0,0-16-16H136L92.69,8A16,16,0,0,0,80,8L36.69,24A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V164.69l11.31-11.31A16,16,0,0,0,243.31,136ZM208,216H40V40l44-16,44,16v75.31L91.32,148H56a8,8,0,0,0,0,16H96a8,8,0,0,0,5.66-2.34L128,135.31V216H104V184a8,8,0,0,0-16,0v32H40V40Z"/>
+          </svg>
+        </div>
+        <h3>店内禁煙・清潔な空間</h3>
+        <p>完全禁煙の清潔な店内。食材の香りを最大限に楽しんでいただくため、匂いにも徹底的にこだわります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <div class="sec-label">MENU HIGHLIGHTS</div>
+        <h2 class="sec-title">その日届いた、<br>旬の逸品たち。</h2>
+        <span class="brush-line"></span>
+      </div>
+      <a href="https://tabelog.com/booking/form/new?member=2&rcd=13291452&visit_date=20260423&visit_time=1900&lid=yoyaku_rstdtl_side_calendar" class="btn-outline-dk" target="_blank" rel="noopener">
+        ご予約はこちら
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+      </a>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="./assets/dish-oyster.jpg" alt="生牡蠣" width="400" height="320" loading="lazy">
+        <div class="menu-card-info">
+          <div class="menu-tag">SEASONAL</div>
+          <div class="menu-name">生牡蠣</div>
+          <div class="menu-desc">佐賀・有明海産。プリプリの身と濃厚なミルクの旨みを。</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="./assets/dish-shirako.jpg" alt="白子ポン酢" width="400" height="320" loading="lazy">
+        <div class="menu-card-info">
+          <div class="menu-tag">SEASONAL</div>
+          <div class="menu-name">白子ポン酢</div>
+          <div class="menu-desc">冬季限定。タラの白子をとろりとした食感でどうぞ。</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="./assets/dish-tsubugai.jpg" alt="つぶ貝" width="400" height="320" loading="lazy">
+        <div class="menu-card-info">
+          <div class="menu-tag">SEASONAL</div>
+          <div class="menu-name">つぶ貝</div>
+          <div class="menu-desc">コリコリの食感と磯の香り。日本酒との相性は抜群。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horsemeat highlight -->
+    <div class="menu-horse">
+      <div class="menu-horse-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M234.38,210a123.36,123.36,0,0,0-60.78-53.23,72,72,0,1,0-91.2,0A123.36,123.36,0,0,0,21.62,210a8,8,0,1,0,13.16,9.08C49.31,200.23,79.89,192,128,192s78.69,8.23,93.22,27.08A8,8,0,0,0,234.38,210ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+        </svg>
+      </div>
+      <div>
+        <h3>熊本産 馬刺し</h3>
+        <p>赤身・霜降り・たてがみ・フタエゴなど、希少部位も揃えてお待ちしています。新鮮な馬肉を、専用の醤油とおろしにんにくで。</p>
+      </div>
+      <div class="menu-horse-badge">
+        <div class="menu-horse-badge-txt">SPECIALTY</div>
+        <div class="menu-horse-badge-name">馬刺し五種盛り</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSE ===== -->
+<section id="course">
+  <!-- Deco circles -->
+  <div class="deco-circle" style="width:600px;height:600px;top:-150px;left:-150px;background:radial-gradient(circle, rgba(200,169,110,.12) 0%, transparent 65%);"></div>
+  <div class="deco-circle" style="width:400px;height:400px;bottom:-100px;right:-80px;background:radial-gradient(circle, rgba(200,169,110,.1) 0%, transparent 65%);"></div>
+
+  <!-- Large background number -->
+  <div style="position:absolute;top:-10px;right:60px;font-size:200px;font-weight:900;opacity:.04;font-family:var(--serif);color:#e8d5a3;line-height:1;pointer-events:none;user-select:none;">05</div>
+
+  <div class="container">
+    <div class="course-head">
+      <div class="sec-label sec-label-center">COURSE</div>
+      <h2 class="sec-title sec-title-lt">3つのコースから、<br>お好みでどうぞ。</h2>
+      <span class="brush-line brush-line-c"></span>
+      <p class="sec-sub sec-sub-lt" style="text-align:center;margin:16px auto 0;">宴会・接待・デートなど、シーンに合わせてお選びください。<br>※すべて料理のみの価格です。ドリンクは別途。</p>
+    </div>
+
+    <div class="course-cards">
+      <!-- Plan 1 -->
+      <div class="course-card">
+        <div class="course-en">LIGHT</div>
+        <div class="course-name">気軽コース</div>
+        <div class="course-price">3,500<small>円〜 / 人</small></div>
+        <div class="course-div"></div>
+        <ul class="course-features">
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            旬魚のお造り盛り合わせ
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            季節の焼き物
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            煮物・揚げ物より1品
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            〆のご飯もの
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            全5品
+          </li>
+        </ul>
+      </div>
+
+      <!-- Plan 2 Featured -->
+      <div class="course-card featured">
+        <div class="course-badge">人気 No.1</div>
+        <div class="course-en">STANDARD</div>
+        <div class="course-name">おまかせコース</div>
+        <div class="course-price">5,500<small>円〜 / 人</small></div>
+        <div class="course-div"></div>
+        <ul class="course-features">
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            旬魚7〜8種のお造り
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            馬刺し2〜3種
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            焼き物・揚げ物各1品
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            季節の小鉢・汁物
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            〆のご飯・デザート付き / 全8品
+          </li>
+        </ul>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="course-card">
+        <div class="course-en">PREMIUM</div>
+        <div class="course-name">宴会プレミアムコース</div>
+        <div class="course-price">7,000<small>円〜 / 人</small></div>
+        <div class="course-div"></div>
+        <ul class="course-features">
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            希少魚・旬魚のフルコース
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            馬刺し盛り合わせ5種
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            大間マグロのカマトロ
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            接待・記念日対応可
+          </li>
+          <li class="course-feat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+            全10品〜・個室利用可
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="course-cta">
+      <a href="https://tabelog.com/booking/form/new?member=2&rcd=13291452&visit_date=20260423&visit_time=1900&lid=yoyaku_rstdtl_side_calendar" class="btn-gold" target="_blank" rel="noopener">
+        コースをご予約する
+        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials" class="dot-pattern">
+  <!-- Large background number -->
+  <div style="position:absolute;top:-10px;left:60px;font-size:200px;font-weight:900;opacity:.03;font-family:var(--serif);color:var(--wood);line-height:1;pointer-events:none;user-select:none;">06</div>
+
+  <div class="container">
+    <div class="test-head">
+      <div class="sec-label sec-label-center">VOICE</div>
+      <h2 class="sec-title" style="text-align:center;">お客様の声</h2>
+      <span class="brush-line brush-line-c"></span>
+      <p class="sec-sub" style="text-align:center;margin:16px auto 0;">※以下はAIが生成した仮の声です。実際のお客様の声に差し替えてください。</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+        </div>
+        <p class="test-quote">刺身の鮮度が別格でした。九州直送と聞いていましたが、本当に違いますね。馬刺しも初めて食べてこんなに美味しいものかと驚きました。また必ず行きます。</p>
+        <div class="test-author">
+          <img src="https://i.pravatar.cc/150?u=isaki-customer1" alt="お客様" width="48" height="48" loading="lazy">
+          <div>
+            <div class="test-name">田中 美咲さん</div>
+            <div class="test-role">30代・会社員（世田谷区在住）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+        </div>
+        <p class="test-quote">会社の歓送迎会で利用しました。おまかせコースが大好評で、特に白子のポン酢は絶品でした。禁煙なので服に匂いが残らないのも助かります。次は家族を連れてきたいです。</p>
+        <div class="test-author">
+          <img src="https://i.pravatar.cc/150?u=isaki-customer2" alt="お客様" width="48" height="48" loading="lazy">
+          <div>
+            <div class="test-name">鈴木 健太さん</div>
+            <div class="test-role">40代・管理職（千歳船橋在住）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-6.87,17.67,15.87,15.87,0,0,1-18.07.4L128,198.8,77.91,229.82a15.87,15.87,0,0,1-18.07-.4A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,27.09,97.4,15.91,15.91,0,0,1,40.6,86.58l59.11-4.91L121.71,29a15.95,15.95,0,0,1,29.36,0l22,52.67L232.08,86.6a15.91,15.91,0,0,1,13.5,10.81A16.46,16.46,0,0,1,234.29,114.85Z"/></svg>
+        </div>
+        <p class="test-quote">彼女との記念日に利用。プレミアムコースを選んで大正解でした。つぶ貝の旨みと馬刺しの盛り合わせは感動もの。静かで落ち着いた雰囲気がデートにぴったりです。</p>
+        <div class="test-author">
+          <img src="https://i.pravatar.cc/150?u=isaki-customer3" alt="お客様" width="48" height="48" loading="lazy">
+          <div>
+            <div class="test-name">山本 拓也さん</div>
+            <div class="test-role">30代・エンジニア（杉並区在住）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section id="access">
+  <div class="deco-circle" style="width:500px;height:500px;bottom:-100px;right:-100px;background:radial-gradient(circle, rgba(200,169,110,.1) 0%, transparent 65%);"></div>
+
+  <div class="container">
+    <div style="margin-bottom:56px;">
+      <div class="sec-label">ACCESS</div>
+      <h2 class="sec-title sec-title-lt">お店へのアクセス</h2>
+      <span class="brush-line"></span>
+    </div>
+    <div class="access-grid">
+      <div class="access-map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.3!2d139.6344!3d35.6503!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f49f2a5e6f6f%3A0x0!2z6Y2O6a2a6Iex5qCh5bqX!5e0!3m2!1sja!2sjp!4v1"
+          allowfullscreen
+          loading="lazy"
+          title="鶏魚 地図">
+        </iframe>
+      </div>
+      <div class="access-info">
+        <div class="access-item">
+          <div class="access-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M128,16a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,16Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,192Zm-8-96V88a8,8,0,0,1,16,0v32l21.66,21.66a8,8,0,0,1-11.32,11.32l-24-24A8,8,0,0,1,120,128V96Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="access-lbl">HOURS</div>
+            <div class="access-val">火〜金：17:00〜24:00（L.O. 23:00）<br>土・日・祝：15:00〜24:00（L.O. 23:00）</div>
+            <div class="access-note">※定休日：月曜日（仮・要確認）</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-25.16c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.06L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="access-lbl">TEL</div>
+            <div class="access-val"><a href="tel:0357996468" style="color:inherit;">03-5799-6468</a></div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M128,16a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,16Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,192Zm36-88H136V88a8,8,0,0,0-16,0v28H92a8,8,0,0,0,0,16h28v52a8,8,0,0,0,16,0V132h36a8,8,0,0,0,0-16Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="access-lbl">ACCESS</div>
+            <div class="access-val">東京都世田谷区（千歳船橋エリア）<br>小田急線 千歳船橋駅より徒歩3分</div>
+            <div class="access-note">※詳細住所はお電話またはTabelogにてご確認ください</div>
+          </div>
+        </div>
+        <div class="access-item">
+          <div class="access-ico">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+              <path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="access-lbl">NOTE</div>
+            <div class="access-val">店内全席禁煙・個室対応可（要相談）</div>
+            <div class="access-note">※お子様連れの場合はお電話にてご相談ください</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="final-cta">
+  <!-- Sakura decoration -->
+  <div class="sakura-wrap" style="top:20px;right:80px;opacity:.15;">
+    <svg viewBox="0 0 60 60" width="100" height="100" fill="#c8a96e" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(288)"/>
+        <circle cx="0" cy="0" r="4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sakura-wrap" style="bottom:40px;left:60px;opacity:.1;">
+    <svg viewBox="0 0 60 60" width="70" height="70" fill="#c8a96e" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(36)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(108)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(252)"/>
+        <ellipse cx="0" cy="-14" rx="7" ry="11" transform="rotate(324)"/>
+        <circle cx="0" cy="0" r="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="final-wrap">
+      <div class="sec-label sec-label-center">RESERVATION</div>
+      <h2 class="final-cta-title">今夜、九州の味を<br>千歳船橋で。</h2>
+      <span class="brush-line brush-line-c"></span>
+      <p class="final-cta-sub" style="margin:20px auto 48px;">旬の鮮魚と上質な馬刺し。ちょっと特別な夜のために、ご予約をお待ちしています。コース・一品料理、どちらもお気軽にどうぞ。</p>
+      <div class="final-cta-btns">
+        <a href="https://tabelog.com/booking/form/new?member=2&rcd=13291452&visit_date=20260423&visit_time=1900&lid=yoyaku_rstdtl_side_calendar" class="btn-gold" target="_blank" rel="noopener">
+          ご予約はこちら（食べログ）
+          <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+        </a>
+        <a href="tel:0357996468" class="btn-outline-dk">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-25.16c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.06L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"/></svg>
+          お電話でのご予約
+        </a>
+      </div>
+      <p class="final-phone">お電話：<a href="tel:0357996468">03-5799-6468</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">鶏魚（いさき）</div>
+        <div style="font-size:12px;color:rgba(250,247,242,.35);margin-top:8px;letter-spacing:0.05em;">千歳船橋 旬魚・馬刺し居酒屋</div>
+      </div>
+      <div class="footer-info">
+        <div>火〜金 17:00〜24:00 ／ 土日祝 15:00〜24:00</div>
+        <div>定休日：月曜日　TEL: 03-5799-6468</div>
+        <div style="margin-top:8px;">© 鶏魚（いさき）All Rights Reserved.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
